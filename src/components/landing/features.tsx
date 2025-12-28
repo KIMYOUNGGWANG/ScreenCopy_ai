@@ -10,27 +10,27 @@ gsap.registerPlugin(ScrollTrigger);
 const features = [
     {
         icon: Eye,
-        title: 'Visual Context Understanding',
-        description: 'Unlike generic AI, we analyze both your screenshot image AND text to create copy that perfectly matches your visuals.',
-        color: 'text-neon-cyan',
+        title: 'Batch Management',
+        description: 'Manage 100+ screenshots across multiple clients with ease. Stop the file chaos.',
+        color: 'text-blue-600',
     },
     {
         icon: Smartphone,
-        title: 'iOS & Android Optimized',
-        description: 'Optimized for 6-10 word headlines that drive conversions. Works perfectly for both App Store and Google Play.',
-        color: 'text-neon-purple',
+        title: 'Approval Portals',
+        description: 'White-labeled approval links for your clients. No login required for them.',
+        color: 'text-indigo-600',
     },
     {
         icon: Palette,
-        title: '5 Diverse Styles',
-        description: 'Get options ranging from Bold, Subtle, Feature-focused, Benefit-focused, to Emotional.',
-        color: 'text-pink-500',
+        title: 'Agency-Grade Quality',
+        description: 'AI "Soulful Expert" persona generates copy that actually resonates with humans.',
+        color: 'text-violet-600',
     },
     {
         icon: FileJson,
-        title: 'Designer-ready Export',
-        description: 'One-click CSV/JSON export. Hand off perfectly formatted copy to your design team instantly.',
-        color: 'text-yellow-400',
+        title: 'Enterprise Export',
+        description: 'One-click CSV/JSON export for Figma, Canva, or dev teams. Seamless integration.',
+        color: 'text-blue-500',
     },
 ];
 

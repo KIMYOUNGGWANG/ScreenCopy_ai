@@ -13,7 +13,9 @@ export function HeroDemo({ showTitle = true, demoState }: { showTitle?: boolean,
     const [mounted, setMounted] = useState(false)
 
     // Ensure component only renders dynamic content after hydration
+    // This is a standard React pattern for hydration-safe client-only rendering
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true)
     }, [])
 

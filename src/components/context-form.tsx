@@ -65,6 +65,7 @@ export function ContextForm({ onSubmit, isLoading, initialValues, isAnalyzing }:
                 ...initialValues
             })
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initialValues])
 
     return (

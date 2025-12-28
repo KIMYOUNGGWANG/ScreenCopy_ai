@@ -1,6 +1,6 @@
 'use client'
 
-import { Copy, Check, Wand2, GripHorizontal, Image } from 'lucide-react'
+import { Copy, Check, Wand2, GripHorizontal, Image as ImageIcon } from 'lucide-react'
 import {
     Tooltip,
     TooltipContent,
@@ -194,12 +194,12 @@ export function ResultCard({ copy, imageUrl, onRefine, isExpanded = false, conte
                                                         className="w-3 h-3 rounded-full border border-white/30"
                                                         style={{ backgroundColor: copy.color_hex || '#ffffff' }}
                                                     />
-                                                    <span>AI 추천 색상</span>
+                                                    <span>AI Recommendation</span>
                                                 </div>
                                             </div>
                                         </TooltipTrigger>
                                         <TooltipContent side="top" className="bg-black/80 text-white border-none text-xs">
-                                            <p>드래그로 위치 조정 • 클릭해서 편집</p>
+                                            <p>Drag to move • Click to edit</p>
                                         </TooltipContent>
                                     </Tooltip>
                                 </TooltipProvider>
@@ -255,7 +255,7 @@ export function ResultCard({ copy, imageUrl, onRefine, isExpanded = false, conte
                                 )}
                                 {copy.benchmark_ref && (
                                     <div className="flex items-center gap-2 mt-1">
-                                        <span className="font-semibold text-neon-cyan">Benchmark:</span>
+                                        <span className="font-semibold text-blue-600">Benchmark:</span>
                                         <span>{copy.benchmark_ref}</span>
                                     </div>
                                 )}
@@ -289,7 +289,7 @@ export function ResultCard({ copy, imageUrl, onRefine, isExpanded = false, conte
                                 className="gap-2"
                                 onClick={() => setShowPreviewEditor(true)}
                             >
-                                <Image className="w-4 h-4" />
+                                <ImageIcon className="w-4 h-4" aria-hidden="true" />
                                 Export
                             </Button>
                         )}
@@ -308,6 +308,6 @@ export function ResultCard({ copy, imageUrl, onRefine, isExpanded = false, conte
                     )}
                 </div>
             </CardContent>
-        </Card>
+        </Card >
     )
 }

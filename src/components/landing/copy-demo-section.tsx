@@ -43,13 +43,13 @@ export function CopyDemoSection() {
             </div>
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="text-center mb-16 max-w-3xl mx-auto">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-slate-400">
-                        Not Just Visuals. <br />
-                        <span className="text-neon-cyan">High-Converting Copy</span>, Instantly.
+                <div className="text-center mb-16 max-w-4xl mx-auto">
+                    <h2 className="text-3xl md:text-5xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-slate-400 leading-tight">
+                        Not Just Artificial. <br />
+                        <span className="text-blue-500 italic font-serif">Soulful Agency-Grade Analysis.</span>
                     </h2>
-                    <p className="text-slate-400 text-lg mb-8">
-                        Our AI analyzes your screenshot to write ASO-optimized headlines and descriptions that drive downloads.
+                    <p className="text-slate-400 text-lg mb-8 font-medium">
+                        Our AI leverages 20+ years of high-end marketing expertise to generate copy that connects with the human soul.
                     </p>
 
                     <Button

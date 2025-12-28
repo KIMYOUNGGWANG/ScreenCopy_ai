@@ -15,10 +15,17 @@ export interface GenerateCopyParams {
         keywords: string
         language: string
         platform: string
+        guidelines?: {
+            target_audience?: string
+            tone?: string
+            mandatory_keywords?: string
+            negative_keywords?: string
+        }
     }
 }
 
 export interface GenerateCopyResult {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     generatedCopy: any
     imageUrl?: string
 }

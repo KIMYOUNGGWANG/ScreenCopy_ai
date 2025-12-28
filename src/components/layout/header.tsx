@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { User } from '@supabase/supabase-js';
+import { Zap } from 'lucide-react';
 
 export function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -45,8 +46,11 @@ export function Header() {
         >
             <div className="container mx-auto flex items-center justify-between px-4">
                 <Link href="/" className="flex items-center gap-2">
-                    <span className="text-2xl font-bold tracking-tighter">
-                        Screen<span className="text-neon-cyan">Copy</span>.ai
+                    <div className="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center shadow-lg shadow-yellow-500/20 group-hover:scale-110 transition-transform">
+                        <Zap className="w-5 h-5 text-white fill-current" />
+                    </div>
+                    <span className="text-2xl font-black tracking-tighter text-slate-900">
+                        Agency<span className="text-blue-600">OS</span>
                     </span>
                 </Link>
 

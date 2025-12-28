@@ -43,20 +43,19 @@ export function CTA() {
             </div>
 
             <div ref={contentRef} className="z-10 max-w-4xl">
-                <h2 className="mb-8 text-5xl font-bold tracking-tight text-foreground md:text-7xl">
-                    Ready to Boost Your <span className="text-neon-cyan">Downloads</span>?
+                <h2 className="mb-8 text-5xl font-black tracking-tight text-slate-900 md:text-8xl lg:text-9xl leading-[0.9]">
+                    Ready to <span className="text-blue-600">Automate</span> <br /> your Agency?
                 </h2>
-                <p className="mb-12 text-xl text-gray-600 dark:text-gray-400 md:text-2xl">
-                    Join thousands of developers who are optimizing their mobile app presence today.
+                <p className="mb-12 text-xl text-slate-600 dark:text-slate-400 md:text-2xl font-medium max-w-2xl mx-auto">
+                    Join the top performance mapping agencies who are scaling their content production with AgencyOS.
                 </p>
 
                 <Link
                     href="/dashboard"
-                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-lg font-bold text-black transition-transform hover:scale-105"
+                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl bg-black px-12 py-6 text-xl font-black text-white transition-transform hover:scale-105 shadow-2xl shadow-slate-900/20"
                 >
-                    <span className="relative z-10">Generate Copy Now</span>
-                    <ArrowRight className="relative z-10 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                    <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-neon-cyan to-neon-purple transition-transform duration-500 group-hover:translate-x-0" />
+                    <span className="relative z-10">Start Your Agency Engine</span>
+                    <ArrowRight className="relative z-10 h-6 w-6 transition-transform group-hover:translate-x-1" />
                 </Link>
             </div>
         </section>
