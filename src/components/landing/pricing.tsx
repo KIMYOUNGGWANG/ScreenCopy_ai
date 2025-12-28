@@ -10,27 +10,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const plans = [
     {
-        name: 'Starter Pack',
-        credits: 10,
-        price: '$5',
-        perCredit: '$0.50/credit',
-        features: ['10 Screenshot Analyses', '50 Copy Variations', 'Standard Support'],
+        name: 'Standard',
+        credits: 100,
+        price: '$49',
+        perCredit: 'Up to 5 Clients',
+        features: ['100 Screenshot Analyses', 'Approval Portals', 'Standard AI Engine', 'Email Support'],
         popular: false,
     },
     {
-        name: 'Pro Plan',
-        credits: 50,
-        price: '$19',
-        perCredit: '$0.38/credit',
-        features: ['50 Screenshot Analyses', '250 Copy Variations', 'Priority Support', '20% Discount'],
+        name: 'Growth',
+        credits: 500,
+        price: '$129',
+        perCredit: 'Unlimited Clients',
+        features: ['500 Screenshot Analyses', 'Custom Brand Guardrails', 'Premium "Soulful" AI', 'Priority Support'],
         popular: true,
     },
     {
-        name: 'Growth Plan',
-        credits: 150,
-        price: '$49',
-        perCredit: '$0.33/credit',
-        features: ['150 Screenshot Analyses', '750 Copy Variations', 'Dedicated Support', '33% Discount'],
+        name: 'Elite',
+        credits: 2000,
+        price: '$399',
+        perCredit: 'Unlimited Clients',
+        features: ['2000 Screenshot Analyses', 'Team Collaboration', 'Dedicated Strategy Manager', 'API Access'],
         popular: false,
     },
 ];
@@ -70,8 +70,8 @@ export function Pricing() {
             className="relative w-full bg-background py-24 text-foreground"
         >
             <div className="container mx-auto px-4">
-                <h2 className="mb-16 text-center text-4xl font-bold md:text-5xl">
-                    Simple, Transparent <span className="text-neon-purple">Pricing</span>
+                <h2 className="mb-16 text-center text-4xl font-black md:text-5xl tracking-tight text-slate-900">
+                    Transparent <span className="text-blue-600">Agency Tiers</span>
                 </h2>
 
                 <div className="grid gap-8 md:grid-cols-3">
@@ -81,27 +81,27 @@ export function Pricing() {
                             ref={(el) => {
                                 cardsRef.current[index] = el;
                             }}
-                            className={`relative flex flex-col rounded-2xl border p-8 backdrop-blur-sm transition-all hover:-translate-y-2 ${plan.popular
-                                ? 'border-neon-purple bg-neon-purple/10 shadow-[0_0_30px_rgba(178,58,255,0.2)]'
-                                : 'border-black/10 bg-black/5 hover:border-black/30 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/30'
+                            className={`relative flex flex-col rounded-[2.5rem] border p-8 backdrop-blur-sm transition-all hover:-translate-y-2 ${plan.popular
+                                ? 'border-blue-600 bg-blue-50/50 shadow-2xl shadow-blue-600/10'
+                                : 'border-slate-200 bg-white shadow-xl shadow-slate-200/40 hover:border-slate-300'
                                 }`}
                         >
                             {plan.popular && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-neon-purple px-4 py-1 text-sm font-bold text-white">
+                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-6 py-1.5 text-[10px] font-black uppercase tracking-widest text-white">
                                     Most Popular
                                 </div>
                             )}
-                            <h3 className="mb-2 text-2xl font-bold">{plan.name}</h3>
-                            <div className="mb-1 text-4xl font-bold">{plan.price}</div>
-                            <div className="mb-6 text-sm text-gray-600 dark:text-gray-400">{plan.perCredit}</div>
-                            <div className="mb-8 text-3xl font-bold text-neon-cyan">
-                                {plan.credits} <span className="text-lg text-gray-900 dark:text-white">Credits</span>
+                            <h3 className="mb-2 text-2xl font-black text-slate-900">{plan.name}</h3>
+                            <div className="mb-1 text-5xl font-black text-slate-900">{plan.price}</div>
+                            <div className="mb-6 text-sm font-bold text-slate-400 uppercase tracking-widest">{plan.perCredit}</div>
+                            <div className="mb-8 text-3xl font-black text-blue-600">
+                                {plan.credits} <span className="text-lg text-slate-400 font-bold uppercase tracking-widest">Generations</span>
                             </div>
 
                             <ul className="mb-8 flex-1 space-y-4">
                                 {plan.features.map((feature, i) => (
-                                    <li key={i} className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                        <Check className="h-5 w-5 text-neon-cyan" />
+                                    <li key={i} className="flex items-center gap-3 text-slate-600 font-medium">
+                                        <Check className="h-5 w-5 text-blue-600" />
                                         {feature}
                                     </li>
                                 ))}
@@ -109,12 +109,12 @@ export function Pricing() {
 
                             <Link
                                 href="/dashboard"
-                                className={`flex w-full items-center justify-center rounded-lg py-3 font-bold transition-colors ${plan.popular
-                                    ? 'bg-neon-purple text-white hover:bg-neon-purple/80'
-                                    : 'bg-white text-black hover:bg-gray-200'
+                                className={`flex w-full items-center justify-center rounded-2xl py-4 font-black transition-all ${plan.popular
+                                    ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-xl shadow-blue-600/20'
+                                    : 'bg-black text-white hover:bg-slate-800 shadow-xl shadow-slate-900/10'
                                     }`}
                             >
-                                Get Started
+                                Start Free Trial
                             </Link>
                         </div>
                     ))}

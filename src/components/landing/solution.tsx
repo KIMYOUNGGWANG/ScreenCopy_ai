@@ -10,28 +10,28 @@ gsap.registerPlugin(ScrollTrigger);
 const steps = [
     {
         icon: Layers,
-        title: '1. Upload',
-        description: 'Upload your app screenshot.',
+        title: '1. Bulk Upload',
+        description: 'Upload entire batches of client screenshots at once.',
     },
     {
         icon: Zap,
-        title: '2. Input',
-        description: 'Enter app details and target audience.',
+        title: '2. Align Brand',
+        description: 'Apply client-specific guidelines to every generation.',
     },
     {
         icon: Zap,
-        title: '3. Analyze',
-        description: 'GPT-4o Vision analyzes image + text.',
+        title: '3. AI Strategy',
+        description: 'AI generates copy with deep strategic reasoning.',
     },
     {
         icon: CheckCircle2,
-        title: '4. Generate',
-        description: 'Get 5 marketing copy options.',
+        title: '4. Portal Share',
+        description: 'Send a professional approval link to your client.',
     },
     {
         icon: CheckCircle2,
-        title: '5. Select',
-        description: 'Copy your favorite one.',
+        title: '5. Auto-Approve',
+        description: 'Client approves on mobile; your dashboard updates instantly.',
     },
 ];
 

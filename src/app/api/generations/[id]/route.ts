@@ -1,3 +1,4 @@
+
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
@@ -5,43 +6,29 @@ export async function PATCH(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const { id } = await params
     const supabase = await createClient()
+    const { id } = await params
 
-    try {
-        const { data: { session } } = await supabase.auth.getSession()
-        if (!session) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
-
-        const body = await request.json()
-        const { output_copy } = body
-
-        if (!output_copy) {
-            return NextResponse.json({ error: 'Missing output_copy' }, { status: 400 })
-        }
-
-        // Verify ownership
-        const { data: generation } = await supabase
-            .from('generations')
-            .select('user_id')
-            .eq('id', id)
-            .single()
-
-        if (!generation || generation.user_id !== session.user.id) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
-        }
-
-        const { error } = await supabase
-            .from('generations')
-            .update({ output_copy })
-            .eq('id', id)
-
-        if (error) throw error
-
-        return NextResponse.json({ success: true })
-    } catch (error) {
-        console.error('Update error:', error)
-        return NextResponse.json({ error: 'Failed to update generation' }, { status: 500 })
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+        // Check if it's a public share request (we'll implement this later)
+        // For now, allow internal dashboard updates
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const body = await request.json()
+    const { approval_status, client_feedback } = body
+
+    const { data, error } = await supabase
+        .from('generations')
+        .update({ approval_status, client_feedback })
+        .eq('id', id)
+        .select()
+        .single()
+
+    if (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+
+    return NextResponse.json(data)
 }

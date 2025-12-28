@@ -7,9 +7,18 @@ export async function updateSession(request: NextRequest) {
         request,
     })
 
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+    // Validation for common local dev mistakes
+    if (!supabaseUrl || supabaseUrl.includes('your_supabase_url')) {
+        console.error('CRITICAL: NEXT_PUBLIC_SUPABASE_URL is not configured correctly in .env.local')
+        return supabaseResponse
+    }
+
     const supabase = createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        supabaseUrl,
+        supabaseAnonKey!,
         {
             cookies: {
                 getAll() {
@@ -36,11 +45,18 @@ export async function updateSession(request: NextRequest) {
 
     let user = null
     try {
-        const { data } = await supabase.auth.getUser()
+        const { data, error } = await supabase.auth.getUser()
+        if (error) {
+            if (error.message.includes('fetch failed')) {
+                console.warn('Supabase Middleware: Fetch failed during getUser. This usually happens in local Edge Runtime when cookies are stale or URL is unreachable.')
+            } else {
+                console.warn('Supabase Middleware: getUser error:', error.message)
+            }
+        }
         user = data.user
     } catch (error) {
         // Handle fetch failures gracefully (common in Edge Runtime local dev)
-        console.warn('Supabase auth fetch failed, continuing without user:', error)
+        console.error('Supabase Middleware Error:', error)
     }
 
     // If user is signed in and the current path is /login,

@@ -9,27 +9,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const problems = [
     {
+        icon: Clock,
+        title: 'Slow Approval Loops',
+        description: 'Waiting days for client feedback via email or messaging apps.',
+        color: 'text-amber-500',
+    },
+    {
         icon: XCircle,
-        title: 'Lack of Copywriting Skills',
-        description: '"I can code, but I don\'t know how to write marketing copy."',
-        color: 'text-red-500',
+        title: 'Manual Busywork',
+        description: 'Wasting hours organizing screenshots and manually drafting copy.',
+        color: 'text-rose-500',
     },
     {
         icon: AlertTriangle,
-        title: 'High Cost',
-        description: 'Professional copywriters cost $500-$2000 per project.',
+        title: 'Brand Inconsistency',
+        description: 'Hard to maintain a consistent voice across multiple client accounts.',
         color: 'text-orange-500',
     },
     {
-        icon: Clock,
-        title: 'Time Consuming',
-        description: 'Spending days brainstorming headlines instead of coding.',
-        color: 'text-yellow-500',
-    },
-    {
         icon: XCircle,
-        title: 'Low Conversion',
-        description: 'Great app, but screenshots that fail to drive downloads.',
+        title: 'High Overhead',
+        description: 'Scale requires more headcount just to manage content coordination.',
         color: 'text-red-500',
     },
 ];

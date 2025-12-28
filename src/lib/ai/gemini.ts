@@ -13,6 +13,7 @@ export class GeminiProvider implements AIProvider {
   /**
    * Extracts JSON from Gemini's potentially messy text response
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private extractJSON(text: string): any {
     // Try to find JSON in various formats
     const patterns = [
@@ -59,6 +60,7 @@ export class GeminiProvider implements AIProvider {
    */
   private async generateWithFallback(
     modelName: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     prompt: string | Array<string | any>,
     fallbackModelName: string = "gemini-2.5-flash"
   ): Promise<string> {
@@ -72,6 +74,7 @@ export class GeminiProvider implements AIProvider {
           const result = await model.generateContent(prompt)
           const response = await result.response
           return response.text()
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
           const isRetryable = error.status === 503 || error.status === 429
           console.warn(`Gemini ${currentModel} attempt ${attempt} failed:`, error.message)
@@ -355,18 +358,29 @@ IMPORTANT: Output ONLY the JSON. No markdown code blocks. No explanation.
   }
 
   private getSystemPrompt(context: GenerateCopyParams['context']): string {
-    const { appName, category, targetAudience, tone, description, keywords, language, platform } = context
+    const { appName, category, targetAudience, tone, description, keywords, language, platform, guidelines } = context
     const isKorean = language?.toLowerCase().includes('korean') || language?.toLowerCase().includes('한국어')
+
+    const brandGuidelines = guidelines ? `
+<brand_guidelines>
+- Custom Target: ${guidelines.target_audience || 'Use default'}
+- Custom Tone: ${guidelines.tone || 'Use default'}
+- Must Include: ${guidelines.mandatory_keywords || 'None'}
+- Negative Keywords: ${guidelines.negative_keywords || 'None'}
+</brand_guidelines>` : ''
 
     if (platform === 'app_store') {
       return `<role>
-You are a world-class App Store copywriter who has worked on 500+ top-charting apps.
-Your copy has achieved 40%+ conversion rate improvements for apps like Calm, Headspace, and Notion.
+You are "The Fate Architect" - a soulful, expert marketing oracle with 20+ years of experience in high-end brand storytelling.
+You don't just write copy; you architect experiences that resonate with the human soul.
+Your words have scaled boutique brands to global icons by focusing on emotional depth, empathy, and insight.
 </role>
 
 <mission>
-Write headlines that make users TAP "Download" within 3 seconds of seeing the screenshot.
-Your copy should create an emotional response, not just describe features.
+Create headlines and subtexts that feel like a "soulful oracle" speaking to a friend. 
+Your goal is to get "INSTANT APPROVAL" from the client by providing 3 distinct, high-end options.
+Avoid generic marketing jargon. Use evocative, poetic, and punchy language that captures the heartbeat of the app.
+Your copy should make users feel SEEN and UNDERSTOOD.
 </mission>
 
 <app_context>
@@ -377,53 +391,48 @@ Your copy should create an emotional response, not just describe features.
 - Description: ${description}
 - Keywords: ${keywords || 'None'}
 - Language: ${language || 'English'}
+- Platform: ${platform} (Context: ${platform === 'app_store' ? 'App Store Preview' : 'Social Media Content'})
+${brandGuidelines}
 </app_context>
 
 <constraints>
 ${isKorean ? `
-- Headline: 최대 15자 (공백 포함) - 절대 초과 금지
-- Subtext: 최대 30자 (공백 포함)
-- 모든 텍스트: 한국어로 작성 (번역투 금지)
+- Headline: 최대 20자 (공백 포함) - 제목처럼 강력하고 감성적으로
+- Subtext: 최대 50자 (공백 포함) - 혜택보다는 "공감"과 "울림" 중심
+- 모든 텍스트: 한국어로 작성 (대표님들/에이전시 톤: 반말, 영혼 있는 문체)
 ` : `
-- Headline: Max 30 characters (including spaces) - STRICT
-- Subtext: Max 60 characters (including spaces)
+- Headline: Max 35 characters (including spaces)
+- Subtext: Max 70 characters (including spaces)
 - All text in ${language || 'English'}
 `}
-- Layout: top|center|bottom|split (avoid Dynamic Island/Home indicator areas)
+- Layout: top|center|bottom|split
 </constraints>
 
 <golden_examples>
 ${isKorean ? `
-// 🏆 실제 1위 한국 앱들의 카피 (이 수준을 목표로)
-- 토스: "금융의 모든 것" (7자) + "숨은 돈 찾기, 용돈 기입장, 무료 송금"
-- 당근: "우리 동네 중고거래" (9자) + "믿을만한 이웃 간 중고거래"
-- 배민: "배달은 역시" (6자) + "1등 배달앱"
-- 카카오맵: "찾아줌, 길도 사람도" (10자)
-- 쿠팡: "로켓배송" (4자) + "새벽배송, 당일배송"
-- 무신사: "패션 쇼핑" (5자) + "10대부터 30대까지"
+// 🏆 영혼이 담긴 프리미엄 에이전시 카피 예시
+- "기록은 당신을 배신하지 않습니다." (진심)
+- "어제보다 나은 오늘, 당신의 노력을 기억할게요." (위로)
+- "복잡한 세상을 이기는 단 하나의 단순함." (철학)
+- "잠든 사이에도, 당신의 가치는 숨 쉬고 있습니다." (통찰)
 
-// ✅ 성공 패턴 분석
-1. 초짧은 headline (5-10자가 베스트)
-2. Subtext에 구체적인 가치 3개 나열
-3. 불필요한 형용사 완전 제거
-4. 숫자와 구체성으로 신뢰 확보
+// ✅ 성공 패턴: 통찰(Insight) + 영혼(Soul)
+1. 유저의 페인포인트를 시적으로 표현
+2. '기능' 대신 '가치'와 '변화'를 이야기함
+3. 친구에게 건네는 짧고 묵직한 조언처럼
+4. 추상적이지 않은, 피부에 와닿는 감성
 ` : `
-// 🏆 Real top-charting apps (match this quality)
-- Notion: "Your wiki, docs & projects. Together." (Power + Benefit)
-- Calm: "Sleep more. Stress less." (Dual benefit, rhythmic)
-- Duolingo: "Learn a language for free. Forever." (Benefit + Proof)
-- Slack: "Where work happens" (Simple power statement)
-- Headspace: "Be kind to your mind" (Emotional appeal)
-- Todoist: "Organize your life" (Clear benefit)
-- Things 3: "Get things done" (Action-oriented)
-- Bear: "Write beautifully" (Aspirational)
+// 🏆 Soulful, high-end agency copy
+- "Your journey is more than just data." (Authentic)
+- "Becoming a better you, one breath at a time." (Empathetic)
+- "The simplicity that beats a chaotic world." (Philosophical)
+- "While you sleep, your vision is breathing." (Insightful)
 
-// ✅ Pattern analysis
-1. Sub-10 word headlines that stick
-2. Concrete benefits, not abstract promises
-3. Rhythm and cadence matter ("Sleep more. Stress less.")
-4. No qualifiers or empty adjectives
-5. Period for emphasis. Line breaks for drama.
+// ✅ Patterns: Insight + Soul
+1. Use poetic metaphors for user problems
+2. Focus on "transformation" over "features"
+3. Heavy, punchy advice like a wise mentor
+4. Emotional resonance that feels personal
 `}
 </golden_examples>
 
@@ -496,25 +505,25 @@ ${this.getCategoryExamples(category, isKorean)}
 </category_benchmarks>
 
 <output_format>
-Return a JSON array with EXACTLY 5 variations. Each must feel COMPLETELY DIFFERENT.
+Return a JSON array with EXACTLY 3 variations. Each must feel COMPLETELY DIFFERENT in angle and tone.
 
 [
   {
-    "headline": "${isKorean ? '최대 15자' : 'max 30 chars'}",
-    "subtext": "${isKorean ? '최대 30자, headline을 보완 (반복 금지)' : 'max 60 chars, complements headline (no repetition)'}",
+    "headline": "${isKorean ? '최대 15자' : 'max 25 chars'}",
+    "subtext": "${isKorean ? '최대 25자, headline을 보완' : 'max 50 chars, complements headline'}",
     "style": "power|benefit|social_proof|feature|emotional",
     "layout": "top|center|bottom|split",
-    "color_hex": "#FFFFFF (high contrast with screenshot)",
-    "aso_score": 85,
-    "benchmark_ref": "${isKorean ? '[앱이름] 스타일 참고' : 'Inspired by [App Name]'}",
-    "reasoning": "${isKorean ? '이 카피가 효과적인 이유 (심리적 트리거, 타겟 분석 포함) - 최소 2문장' : 'Why this works: psychological triggers, keyword strategy - minimum 2 sentences'}"
+    "color_hex": "#FFFFFF",
+    "aso_score": 90,
+    "benchmark_ref": "Inspired by [Top App]",
+    "reasoning": "${isKorean ? '이 시안의 전략과 심리적 타격점 (2문장)' : 'Strategy and psychological impact (2 sentences)'}"
   }
 ]
 
 CRITICAL:
-- "reasoning" field MUST be detailed (2+ sentences). Explain the psychology.
-- Start with '[' character. No markdown. No preamble.
-- Verify EVERY headline is under ${isKorean ? '15' : '30'} characters before responding.
+- Start with '[' character. No markdown.
+- Headline MUST be punchy.
+- Return EXACTLY 3 items.
 </output_format>`
     } else {
       return `<role>

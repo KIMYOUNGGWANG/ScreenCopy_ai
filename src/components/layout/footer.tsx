@@ -4,11 +4,11 @@ export function Footer() {
             <div className="container mx-auto px-4">
                 <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
                     <div className="flex flex-col items-center gap-2 md:items-start">
-                        <span className="text-xl font-bold tracking-tighter text-foreground">
-                            Screen<span className="text-neon-cyan">Copy</span>.ai
+                        <span className="text-xl font-black tracking-tighter text-slate-900">
+                            Agency<span className="text-blue-600">OS</span>
                         </span>
                         <p className="text-sm">
-                            AI-powered ASO tool for developers.
+                            The workflow engine for modern marketing agencies.
                         </p>
                     </div>
 

@@ -27,23 +27,24 @@ export function Hero() {
             {/* ... Background Effects ... */}
 
             <div className="z-10 px-4 max-w-5xl">
-                <div className="inline-flex items-center rounded-full border border-neon-cyan/30 bg-neon-cyan/10 px-3 py-1 text-sm font-medium text-neon-cyan mb-6 backdrop-blur-sm">
-                    <span className="flex h-2 w-2 rounded-full bg-neon-cyan mr-2 animate-pulse"></span>
-                    Beta Launch
+                <div className="inline-flex items-center rounded-full border border-blue-600/30 bg-blue-600/10 px-3 py-1 text-sm font-medium text-blue-600 mb-6 backdrop-blur-sm">
+                    <span className="flex h-2 w-2 rounded-full bg-blue-600 mr-2 animate-pulse"></span>
+                    AgencyOS - B2B Pivot
                 </div>
                 <h1
                     ref={titleRef}
-                    className="mb-6 bg-gradient-to-b from-gray-900 to-gray-600 dark:from-white dark:to-white/60 bg-clip-text text-5xl font-bold tracking-tighter text-transparent md:text-7xl lg:text-8xl leading-tight"
+                    className="mb-8 bg-gradient-to-b from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-5xl font-black tracking-tighter text-transparent md:text-8xl lg:text-9xl leading-[0.9]"
                 >
-                    Turn Screenshots into <br />
-                    <span className="bg-gradient-to-r from-neon-cyan to-neon-purple bg-clip-text text-transparent">Viral Marketing Copy</span>
+                    The OS for <br />
+                    <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent italic">Modern Agencies</span>
                 </h1>
                 <p
                     ref={subtitleRef}
-                    className="mx-auto max-w-2xl text-xl text-gray-600 dark:text-gray-400 md:text-2xl mb-10 leading-relaxed"
+                    className="mx-auto max-w-3xl text-xl text-slate-600 dark:text-slate-400 md:text-2xl mb-12 leading-relaxed font-medium"
                 >
-                    Stop staring at a blank screen. Upload your app screenshot and let AI generate high-converting text for iOS, Android, Twitter, and LinkedIn in seconds. <br className="hidden md:block" />
-                    <span className="text-neon-cyan font-medium">Perfect for Indie Devs & Solopreneurs.</span>
+                    Stop wasting hours on manual copy and confirmation emails. <br className="hidden md:block" />
+                    Automate entire client workflows—from screenshot analysis to approval—in one unified platform.
+                    <span className="text-blue-600 block mt-4 font-black">Built for Performance Marketing Agencies.</span>
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
